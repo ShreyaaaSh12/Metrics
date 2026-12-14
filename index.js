@@ -27,6 +27,8 @@ async function fetchUserDetails(username){
         }
         const data=await response.json();
         console.log("Logging data:",data);
+
+        displayUserData();
     }
     catch(error){
         statsContainer.innerHTML=`<p>No data found</p>`;
