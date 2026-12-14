@@ -1,0 +1,87 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height:100vh;
+    background-color:rgb(89, 90, 106);
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:flex-start;
+    gap:1rem;
+    width:50%;
+    max-width: 600px;
+    background-color: rgb(69, 64, 64);
+    color: white;
+    padding:2rem;
+}
+
+h1{
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.userContainer{
+    display:flex;
+    flex-direction: column;
+    gap:1rem;
+    width:90%
+}
+
+#userinput{
+    width:80%;
+    border-radius: 5px;
+    padding: 0.4rem;
+}
+
+#inputId{
+    display:flex;
+    justify-content: space-between;
+    gap:1rem;
+}
+
+#inputSubmit{
+    padding:0.4rem;
+    border-radius:5px;
+}
+
+.statsContainer{
+     
+}
+.progressSection{
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    gap:2rem;
+}
+
+.progressItem{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height:120px;
+    width:120px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50%;
+    background: conic-gradient(#299f5d var(--progress-degree, 0%), #283a2e 0%);
+    border:4px solid #299f5d;
+}
+
+.progressItem span{
+    position: relative;
+    z-index: 2;
+}
