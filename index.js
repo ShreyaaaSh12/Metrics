@@ -2,10 +2,19 @@ document.addEventListener("DOMContentLoaded",function(){
     const userInput=document.getElementById("userinput");
     const search=document.getElementById("inputSubmit");
     const statsContainer=document.querySelector(".statsContainer");
+    const Easy=document.getElementById("EasyStats");
+    const Mid=document.getElementById("MidStats");
+    const Hard=document.getElementById("HardStats");
+    const Easyprogress=document.querySelector(".Easy.progressItem");
+    const Midprogress=document.querySelector(".Mid.progressItem");
+    const Hardprogress=document.querySelector(".Hard.progressItem");
+    const EasySection=document.getElementsByClassName("easySection");
+    const MidSection=document.getElementsByClassName("MidSection");
+    const HardSection=document.getElementsByClassName("HardSection");
 
 function validateUsername(username){
     if(username.trim()===""){
-        alert("Username cnnot be empty");
+        alert("Username cannot be empty");
         return false;
     }
     const regex=/^[a-zA-Z0-9_-]{1,15}$/;
@@ -14,6 +23,25 @@ function validateUsername(username){
         alert("Invalid username!!\n Please enter valid username");
     }
     return isMatching;
+}
+
+function updateStats(userStat,totalStat,currStat,progressItem){
+    const degree=(userStat/totalStat)*100;
+    progressItem.style.setProperty("--progress-degree",`${degree}%`);
+    currStat.textContent=`${userStat}/${totalStat}`;
+}
+
+function displayUserData(ParsedData){
+    const easyStat=ParsedData.easySolved;
+    const MidStat=ParsedData.mediumSolved;
+    const HardStat=ParsedData.hardSolved;
+    const totalEasy=ParsedData.totalEasy;
+    const totalMed=ParsedData.totalMedium;
+    const totalHard=ParsedData.totalHard;
+
+    updateStats(easyStat,totalEasy,Easy,Easyprogress);
+    updateStats(MidStat,totalMed,Mid,Midprogress);
+    updateStats(HardStat,totalHard,Hard,Hardprogress);
 }
 
 async function fetchUserDetails(username){
@@ -25,12 +53,13 @@ async function fetchUserDetails(username){
         if(!response.ok){
             throw new Error("Unable to fetch data");
         }
-        const data=await response.json();
-        console.log("Logging data:",data);
+        const ParsedData=await response.json();
+        console.log("Logging data:",ParsedData);
 
-        displayUserData();
+        displayUserData(ParsedData);
     }
     catch(error){
+        console.log(error);
         statsContainer.innerHTML=`<p>No data found</p>`;
     }
     finally{
