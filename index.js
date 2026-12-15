@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const EasySection=document.getElementsByClassName("easySection");
     const MidSection=document.getElementsByClassName("MidSection");
     const HardSection=document.getElementsByClassName("HardSection");
+    const Stats=document.getElementsByClassName("otherStats");
 
 function validateUsername(username){
     if(username.trim()===""){
@@ -42,6 +43,22 @@ function displayUserData(ParsedData){
     updateStats(easyStat,totalEasy,Easy,Easyprogress);
     updateStats(MidStat,totalMed,Mid,Midprogress);
     updateStats(HardStat,totalHard,Hard,Hardprogress);
+    const cardData=[
+        {label:"Acceptance Rate",value:ParsedData.acceptanceRate},
+        {label:"Total Active Days",value:ParsedData.data.totalActiveDays},
+        {label:"Rank",value:ParsedData.ranking},
+        {label:"Contribution Points",value:ParsedData.contributionPoints},
+    ];
+    console.log(cardData);
+    Stats.innerHTML=cardData.map(
+        data =>
+            `
+            <div class="card">
+                <h4>${data.label}</h4>
+                <p>${data.value}</p>
+            </div>    
+            `
+    ).join("")
 }
 
 async function fetchUserDetails(username){

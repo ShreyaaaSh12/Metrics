@@ -84,3 +84,15 @@ h1{
     position: relative;
     z-index: 2;
 }
+
+.otherStats{
+     display: flex;
+     flex-wrap: wrap;
+    
+}
+
+.card{
+    background-color: #d18e1a;
+    color: black;
+    
+}
