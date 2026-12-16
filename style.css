@@ -79,6 +79,7 @@ h1{
     background: conic-gradient(#299f5d var(--progress-degree, 0%), #283a2e 0%);
     border:4px solid #299f5d;
     text-align: center;
+    display:none;
 }
 
 .progressItem span{

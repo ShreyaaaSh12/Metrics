@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const MidSection=document.getElementsByClassName("MidSection");
     const HardSection=document.getElementsByClassName("HardSection");
     const Stats=document.getElementsByClassName("otherStats")[0];
+    const progressItem=document.querySelector(".progressItem");
 
 function validateUsername(username){
     if(username.trim()===""){
@@ -27,6 +28,7 @@ function validateUsername(username){
 }
 
 function updateStats(userStat,totalStat,currStat,progressItem){
+    progressItem.style.display="flex";
     const degree=(userStat/totalStat)*100;
     progressItem.style.setProperty("--progress-degree",`${degree}%`);
     currStat.textContent=`${userStat}/${totalStat}`;
