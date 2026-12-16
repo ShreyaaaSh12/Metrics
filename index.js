@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const EasySection=document.getElementsByClassName("easySection");
     const MidSection=document.getElementsByClassName("MidSection");
     const HardSection=document.getElementsByClassName("HardSection");
-    const Stats=document.getElementsByClassName("otherStats");
+    const Stats=document.getElementsByClassName("otherStats")[0];
 
 function validateUsername(username){
     if(username.trim()===""){
